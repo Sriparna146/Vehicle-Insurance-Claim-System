@@ -149,26 +149,6 @@ const Home = () => {
                                     <span>↓</span>
                                 </a>
                             </div>
-
-                            {/* Trust KPI Counters */}
-                            <div className="row g-3 pt-3 border-top" style={{ borderColor: 'rgba(204, 153, 127, 0.25) !important' }}>
-                                <div className="col-4 col-sm-3">
-                                    <div className="fw-bold fs-4 text-white">⚡ &lt; 24h</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Fast Settlements</small>
-                                </div>
-                                <div className="col-4 col-sm-3">
-                                    <div className="fw-bold fs-4" style={{ color: '#cc997f' }}>🛡️ 99.4%</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Fraud Detection</small>
-                                </div>
-                                <div className="col-4 col-sm-3">
-                                    <div className="fw-bold fs-4" style={{ color: '#a5a58c' }}>3D</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Multi-Class Models</small>
-                                </div>
-                                <div className="col-4 col-sm-3 d-none d-sm-block">
-                                    <div className="fw-bold fs-4" style={{ color: '#ddbea9' }}>⭐ 4.9/5</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Policyholder Trust</small>
-                                </div>
-                            </div>
                         </div>
 
                         {/* Hero Graphic Card */}
