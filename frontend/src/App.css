@@ -1,221 +1,163 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* =========================================================================
+   Vehicle Insurance Claim System - Aesthetic Earthy & Warm Pastel Design System
+   Palette Swatches:
+   1. Terracotta / Warm Clay:    #CC997F (Accent & Primary Action)
+   2. Soft Blush Linen:          #ECDCD1 (Subtle Highlight & Tints)
+   3. Warm Pale Cream:           #FFF2E6 (Light Accent & Badge Fill)
+   4. Alabaster Neutral:         #F0EFEB / #F7F5F0 (Base Body Background)
+   5. Warm Sand Tan:             #DDBEA9 (Secondary Neutral & Borders)
+   6. Earthy Sage Green:         #A5A58C (Secondary Action & Success Status)
+   7. Pale Celadon Sage:         #B6B7A4 (Muted Badges & Pills)
+   ========================================================================= */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+:root {
+  --color-terracotta: #cc997f;
+  --color-terracotta-dark: #b87554;
+  --color-terracotta-deep: #a26344;
+  --color-blush-linen: #ecdcd1;
+  --color-cream: #fff2e6;
+  --color-alabaster: #f0efeb;
+  --color-bg-base: #f7f5f0;
+  --color-sand: #ddbea9;
+  --color-sand-dark: #b3927b;
+  --color-sage: #a5a58c;
+  --color-sage-dark: #7d8365;
+  --color-sage-deep: #5e6449;
+  --color-celadon: #b6b7a4;
+  
+  /* Rich warm dark tones for contrast (Espresso Charcoal) */
+  --color-dark-espresso: #24201e;
+  --color-dark-surface: #2e2825;
+  --color-dark-elevated: #3a322e;
+  --color-text-main: #2b2523;
+  --color-text-muted: #736b65;
+  --color-border-subtle: #e6dfd5;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+/* Base Body Styling */
+body {
+  background-color: var(--color-bg-base) !important;
+  color: var(--color-text-main) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.bg-light {
+  background-color: var(--color-bg-base) !important;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
-}
-
-
-/* Custom Utility Enhancements for Modern Landing UI */
-.hover-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12) !important;
-}
-
-.fw-extrabold {
-  font-weight: 800;
-}
-
-/* Modern InsurTech UI Design System */
-.bg-gradient-dark {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-}
-
-.bg-gradient-primary {
-  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important;
-}
-
-.portal-banner {
-  background: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #1e293b 100%) !important;
-  background-color: #0f172a !important;
-  border-radius: 1rem !important;
+/* -------------------------------------------------------------
+   Buttons (Terracotta Primary, Sage Success, Sand Secondary)
+   ------------------------------------------------------------- */
+.btn-primary {
+  background-color: var(--color-terracotta-dark) !important;
+  border-color: var(--color-terracotta-dark) !important;
   color: #ffffff !important;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  background-color: var(--color-terracotta-deep) !important;
+  border-color: var(--color-terracotta-deep) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(184, 117, 84, 0.35) !important;
+}
+
+.btn-outline-primary {
+  color: var(--color-terracotta-dark) !important;
+  border-color: var(--color-terracotta-dark) !important;
+  background-color: transparent !important;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-primary:hover, .btn-outline-primary:active, .btn-outline-primary.active {
+  background-color: var(--color-terracotta-dark) !important;
+  border-color: var(--color-terracotta-dark) !important;
+  color: #ffffff !important;
+}
+
+.btn-success {
+  background-color: var(--color-sage-dark) !important;
+  border-color: var(--color-sage-dark) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-success:hover, .btn-success:focus, .btn-success:active {
+  background-color: var(--color-sage-deep) !important;
+  border-color: var(--color-sage-deep) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(125, 131, 101, 0.35) !important;
+}
+
+.btn-outline-success {
+  color: var(--color-sage-dark) !important;
+  border-color: var(--color-sage-dark) !important;
+  background-color: transparent !important;
+  font-weight: 600;
+}
+
+.btn-outline-success:hover {
+  background-color: var(--color-sage-dark) !important;
+  color: #ffffff !important;
+}
+
+.btn-secondary {
+  background-color: var(--color-sand-dark) !important;
+  border-color: var(--color-sand-dark) !important;
+  color: #ffffff !important;
+}
+
+.btn-secondary:hover {
+  background-color: #9c7b64 !important;
+  border-color: #9c7b64 !important;
+}
+
+/* -------------------------------------------------------------
+   Navigation Bar (Warm Espresso Charcoal with Terracotta Brand)
+   ------------------------------------------------------------- */
+.navbar, .navbar-dark.bg-dark {
+  background: linear-gradient(135deg, #201c1a 0%, #2b2523 100%) !important;
+  border-bottom: 1px solid rgba(204, 153, 127, 0.25) !important;
+}
+
+.navbar-brand {
+  color: var(--color-cream) !important;
+  letter-spacing: 0.2px;
+}
+
+.navbar-brand span:first-child {
+  filter: drop-shadow(0 2px 4px rgba(204, 153, 127, 0.4));
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--color-blush-linen) !important;
+  font-weight: 500;
+  transition: color 0.15s ease-in-out;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus,
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--color-cream) !important;
+  text-shadow: 0 0 8px rgba(204, 153, 127, 0.4);
+}
+
+/* -------------------------------------------------------------
+   Portal Header Banner (Warm Espresso with Clay/Sand Accents)
+   ------------------------------------------------------------- */
+.portal-banner {
+  background: linear-gradient(135deg, #24201e 0%, #2f2926 50%, #3a322e 100%) !important;
+  background-color: #24201e !important;
+  border-radius: 1rem !important;
+  color: var(--color-cream) !important;
   padding: 1.75rem 2rem !important;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35) !important;
+  box-shadow: 0 10px 25px -5px rgba(36, 32, 30, 0.4) !important;
   margin-bottom: 2rem !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(204, 153, 127, 0.3) !important;
 }
 
 .portal-banner h1,
@@ -225,102 +167,169 @@
 .portal-banner h5,
 .portal-banner h6 {
   color: #ffffff !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  letter-spacing: -0.2px;
 }
 
-.portal-banner p {
-  color: #e2e8f0 !important;
+.portal-banner p,
+.portal-banner .lead {
+  color: var(--color-blush-linen) !important;
 }
 
 .portal-banner .text-muted,
-.portal-banner .text-white-50,
-.portal-banner .opacity-75 {
-  color: #cbd5e1 !important;
+.portal-banner .text-white-50 {
+  color: var(--color-sand) !important;
   opacity: 1 !important;
 }
 
 .portal-banner .btn-outline-light {
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.5) !important;
-  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--color-cream) !important;
+  border-color: rgba(221, 190, 169, 0.5) !important;
+  background-color: rgba(204, 153, 127, 0.15) !important;
 }
 
 .portal-banner .btn-outline-light:hover {
+  background-color: var(--color-cream) !important;
+  color: var(--color-dark-espresso) !important;
+  border-color: var(--color-cream) !important;
+}
+
+/* -------------------------------------------------------------
+   Cards, Surfaces & Tables (Clean Warm Minimalist)
+   ------------------------------------------------------------- */
+.card, .card-modern, .stat-card {
   background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #ffffff !important;
-}
-
-.stat-card {
-  background: #ffffff;
   border-radius: 1rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease-in-out;
+  border: 1px solid var(--color-border-subtle) !important;
+  box-shadow: 0 4px 14px rgba(43, 37, 35, 0.05) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.stat-card:hover {
+.stat-card:hover, .card-modern:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 24px rgba(43, 37, 35, 0.08) !important;
 }
 
-.stat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
+.card-header {
+  background-color: #faf7f2 !important;
+  border-bottom: 1px solid var(--color-border-subtle) !important;
+  color: var(--color-text-main) !important;
 }
 
-.badge-soft-primary {
-  background-color: #dbeafe !important;
-  color: #1e40af !important;
+.card-footer {
+  background-color: #faf7f2 !important;
+  border-top: 1px solid var(--color-border-subtle) !important;
 }
 
-.badge-soft-success {
-  background-color: #dcfce7 !important;
-  color: #166534 !important;
+.table thead {
+  background-color: #f3efe8 !important;
+  color: var(--color-text-main) !important;
 }
 
-.badge-soft-warning {
-  background-color: #fef3c7 !important;
-  color: #92400e !important;
+.table th {
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.badge-soft-danger {
-  background-color: #fee2e2 !important;
-  color: #991b1b !important;
+.table td {
+  border-color: var(--color-border-subtle) !important;
+  vertical-align: middle;
 }
 
-.badge-soft-secondary {
-  background-color: #f1f5f9 !important;
-  color: #475569 !important;
+.table-hover tbody tr:hover {
+  background-color: #faf6f0 !important;
 }
 
-.card-modern {
-  background: #ffffff;
-  border-radius: 1rem;
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+/* -------------------------------------------------------------
+   Aesthetic Badges (Terracotta, Sage, Sand, Charcoal)
+   ------------------------------------------------------------- */
+.badge-soft-primary, .badge.bg-primary {
+  background-color: #f7ebe1 !important;
+  color: var(--color-terracotta-deep) !important;
+  border: 1px solid #ebd2c1 !important;
+  font-weight: 600;
 }
 
-.card-modern-header {
-  border-top-left-radius: 1rem !important;
-  border-top-right-radius: 1rem !important;
+.badge-soft-success, .badge.bg-success {
+  background-color: #edf0e6 !important;
+  color: var(--color-sage-deep) !important;
+  border: 1px solid #d4dbca !important;
+  font-weight: 600;
 }
 
+.badge-soft-warning, .badge.bg-warning {
+  background-color: #fbf2e6 !important;
+  color: #946337 !important;
+  border: 1px solid #ebd9c5 !important;
+  font-weight: 600;
+}
+
+.badge-soft-info, .badge.bg-info {
+  background-color: #f3eae3 !important;
+  color: #7b5843 !important;
+  border: 1px solid #ded0c6 !important;
+  font-weight: 600;
+}
+
+.badge-soft-secondary, .badge.bg-secondary {
+  background-color: #ece8e3 !important;
+  color: #5c5550 !important;
+  border: 1px solid #d9d3cb !important;
+  font-weight: 600;
+}
+
+.badge.bg-dark {
+  background-color: var(--color-dark-surface) !important;
+  color: var(--color-cream) !important;
+  border: 1px solid rgba(204, 153, 127, 0.3) !important;
+}
+
+.badge.bg-danger, .badge-soft-danger {
+  background-color: #fce8e6 !important;
+  color: #a83228 !important;
+  border: 1px solid #f5c4c0 !important;
+  font-weight: 600;
+}
+
+/* Form Controls (Inputs, Selects, Checkboxes) */
+.form-control, .form-select {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+  border-radius: 0.5rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 0.25rem rgba(204, 153, 127, 0.25);
+  background-color: #ffffff;
+}
+
+/* Custom Number Plates */
 .plate-badge {
   font-family: 'Courier New', Courier, monospace;
-  background-color: #0f172a;
-  color: #f8fafc;
+  background-color: var(--color-dark-espresso);
+  color: var(--color-cream);
   padding: 0.25rem 0.6rem;
   border-radius: 0.375rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  border: 1px solid #334155;
+  border: 1px solid var(--color-sand);
   display: inline-block;
 }
 
+/* Smooth Transitions & Lift */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(43, 37, 35, 0.12) !important;
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3b82f6" />
-      <stop offset="100%" stop-color="#1d4ed8" />
+      <stop offset="0%" stop-color="#CC997F" />
+      <stop offset="100%" stop-color="#A26344" />
     </linearGradient>
   </defs>
   <!-- Modern Protection Shield -->
@@ -10,7 +10,7 @@
   <!-- Sleek White Vehicle Inside Shield -->
   <path d="M21 34 L25 25 C26 23 28 22 30 22 L34 22 C36 22 38 23 39 25 L43 34 L45 34 C46 34 47 35 47 36 L47 40 C47 41 46 42 45 42 L44 42 C44 44 42.5 45.5 40.5 45.5 C38.5 45.5 37 44 37 42 L27 42 C27 44 25.5 45.5 23.5 45.5 C21.5 45.5 20 44 20 42 L19 42 C18 42 17 41 17 40 L17 36 C17 35 18 34 19 34 Z" fill="#ffffff" />
   <!-- Car Windshield Cutout -->
-  <path d="M26 26 L38 26 L36 31 L28 31 Z" fill="#1e3a8a" />
+  <path d="M26 26 L38 26 L36 31 L28 31 Z" fill="#24201E" />
   <!-- Headlights -->
   <circle cx="21" cy="37" r="1.5" fill="#fef08a" />
   <circle cx="43" cy="37" r="1.5" fill="#fef08a" />

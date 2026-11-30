@@ -76,8 +76,8 @@ const Home = () => {
             <section 
                 className="py-5 text-white position-relative overflow-hidden"
                 style={{
-                    background: 'radial-gradient(circle at 80% 20%, #1e1b4b 0%, #0f172a 45%, #020617 100%)',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+                    background: 'radial-gradient(circle at 80% 20%, #3a322e 0%, #26211f 45%, #181514 100%)',
+                    borderBottom: '1px solid rgba(204, 153, 127, 0.2)'
                 }}
             >
                 {/* Background Ambient Glows */}
@@ -86,7 +86,7 @@ const Home = () => {
                     style={{
                         width: '500px',
                         height: '500px',
-                        background: 'radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%)',
+                        background: 'radial-gradient(circle, rgba(204, 153, 127, 0.2) 0%, transparent 70%)',
                         filter: 'blur(50px)',
                         pointerEvents: 'none'
                     }}
@@ -96,7 +96,7 @@ const Home = () => {
                     style={{
                         width: '400px',
                         height: '400px',
-                        background: 'radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%)',
+                        background: 'radial-gradient(circle, rgba(165, 165, 140, 0.2) 0%, transparent 70%)',
                         filter: 'blur(60px)',
                         pointerEvents: 'none'
                     }}
@@ -106,16 +106,16 @@ const Home = () => {
                     <div className="row align-items-center g-5">
                         <div className="col-lg-7">
                             {/* Pill Badge */}
-                            <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-25 border border-primary border-opacity-50 text-info mb-3 small fw-semibold">
+                            <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 small fw-semibold" style={{ backgroundColor: 'rgba(204, 153, 127, 0.15)', border: '1px solid rgba(204, 153, 127, 0.35)', color: '#ecdcd1' }}>
                                 <span>🚀 Next-Gen InsurTech Platform</span>
-                                <span className="badge bg-primary text-white rounded-pill px-2">v2.5</span>
+                                <span className="badge rounded-pill px-2" style={{ backgroundColor: '#cc997f', color: '#ffffff' }}>v2.5</span>
                             </div>
 
                             <h1 className="display-4 fw-extrabold text-white mb-3" style={{ lineHeight: '1.15', letterSpacing: '-0.5px' }}>
-                                Instant Vehicle Claims with <span className="text-transparent bg-clip-text" style={{ background: 'linear-gradient(90deg, #38bdf8, #818cf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Interactive 3D Inspection</span>
+                                Instant Vehicle Claims with <span className="text-transparent bg-clip-text" style={{ background: 'linear-gradient(90deg, #f3ddd0, #cc997f, #ddbea9)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Interactive 3D Inspection</span>
                             </h1>
 
-                            <p className="lead text-light text-opacity-75 mb-4" style={{ fontSize: '1.15rem', maxWidth: '620px' }}>
+                            <p className="lead text-light text-opacity-75 mb-4" style={{ fontSize: '1.15rem', maxWidth: '620px', color: '#ecdcd1' }}>
                                 Transform accident reporting. Map damage photos directly onto high-detail 3D models (2-Wheelers, 4-Wheelers & Commercial vehicles), trace real-time status journeys, and detect fraud with intelligent risk heuristics.
                             </p>
 
@@ -139,34 +139,34 @@ const Home = () => {
                                             <span>Get Started Free</span>
                                             <span>→</span>
                                         </Link>
-                                        <Link to="/login" className="btn btn-outline-light btn-lg px-4 fw-semibold">
+                                        <Link to="/login" className="btn btn-outline-light btn-lg px-4 fw-semibold" style={{ borderColor: 'rgba(236, 220, 209, 0.4)', color: '#fff2e6' }}>
                                             Sign In to Portal
                                         </Link>
                                     </>
                                 )}
-                                <a href="#live-3d-demo" className="btn btn-link text-info text-decoration-none d-flex align-items-center gap-1">
+                                <a href="#live-3d-demo" className="btn btn-link text-decoration-none d-flex align-items-center gap-1" style={{ color: '#ddbea9' }}>
                                     <span>Try 3D Demo Below</span>
                                     <span>↓</span>
                                 </a>
                             </div>
 
                             {/* Trust KPI Counters */}
-                            <div className="row g-3 pt-3 border-top border-secondary border-opacity-25">
+                            <div className="row g-3 pt-3 border-top" style={{ borderColor: 'rgba(204, 153, 127, 0.25) !important' }}>
                                 <div className="col-4 col-sm-3">
                                     <div className="fw-bold fs-4 text-white">⚡ &lt; 24h</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>Fast Settlements</small>
+                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Fast Settlements</small>
                                 </div>
                                 <div className="col-4 col-sm-3">
-                                    <div className="fw-bold fs-4 text-info">🛡️ 99.4%</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>Fraud Detection</small>
+                                    <div className="fw-bold fs-4" style={{ color: '#cc997f' }}>🛡️ 99.4%</div>
+                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Fraud Detection</small>
                                 </div>
                                 <div className="col-4 col-sm-3">
-                                    <div className="fw-bold fs-4 text-success">3D</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>Multi-Class Models</small>
+                                    <div className="fw-bold fs-4" style={{ color: '#a5a58c' }}>3D</div>
+                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Multi-Class Models</small>
                                 </div>
                                 <div className="col-4 col-sm-3 d-none d-sm-block">
-                                    <div className="fw-bold fs-4 text-warning">⭐ 4.9/5</div>
-                                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>Policyholder Trust</small>
+                                    <div className="fw-bold fs-4" style={{ color: '#ddbea9' }}>⭐ 4.9/5</div>
+                                    <small className="text-muted" style={{ fontSize: '0.78rem', color: '#ddbea9' }}>Policyholder Trust</small>
                                 </div>
                             </div>
                         </div>
@@ -551,11 +551,11 @@ const Home = () => {
             {/* 6. CALL TO ACTION BANNER */}
             <section 
                 className="py-5 text-white text-center position-relative overflow-hidden"
-                style={{ background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e293b 100%)' }}
+                style={{ background: 'linear-gradient(135deg, #24201e 0%, #302a27 50%, #3d3530 100%)', borderTop: '1px solid rgba(204, 153, 127, 0.25)' }}
             >
                 <div className="container py-4 position-relative">
-                    <h2 className="display-6 fw-bold mb-3">Ready to Experience Modern Motor Insurance?</h2>
-                    <p className="lead text-light text-opacity-75 mb-4 mx-auto" style={{ maxWidth: '600px' }}>
+                    <h2 className="display-6 fw-bold mb-3" style={{ color: '#ffffff' }}>Ready to Experience Modern Motor Insurance?</h2>
+                    <p className="lead text-light text-opacity-75 mb-4 mx-auto" style={{ maxWidth: '600px', color: '#ecdcd1' }}>
                         Join thousands of drivers, fleet operators, and survey officers managing claims with full 3D spatial transparency.
                     </p>
                     <div className="d-flex justify-content-center gap-3">
@@ -563,7 +563,7 @@ const Home = () => {
                             {user ? "Go to Dashboard →" : "Create Your Account →"}
                         </Link>
                         {!user && (
-                            <Link to="/login" className="btn btn-outline-light btn-lg px-4">
+                            <Link to="/login" className="btn btn-outline-light btn-lg px-4" style={{ borderColor: 'rgba(236, 220, 209, 0.4)', color: '#fff2e6' }}>
                                 Sign In
                             </Link>
                         )}
@@ -572,12 +572,12 @@ const Home = () => {
             </section>
 
             {/* 7. MODERN FOOTER */}
-            <footer className="bg-dark text-white py-4 border-top border-secondary border-opacity-25">
+            <footer className="py-4 border-top" style={{ backgroundColor: '#1d1918', borderColor: 'rgba(204, 153, 127, 0.2) !important', color: '#ecdcd1' }}>
                 <div className="container">
                     <div className="row g-4 align-items-center">
                         <div className="col-md-6 text-center text-md-start">
-                            <span className="fw-bold fs-5 text-primary">ClaimSystem</span>
-                            <span className="text-muted ms-2">| Next-Gen Vehicle Insurance Claim Platform</span>
+                            <span className="fw-bold fs-5" style={{ color: '#cc997f' }}>ClaimSystem</span>
+                            <span className="text-muted ms-2" style={{ color: '#ddbea9 !important' }}>| Next-Gen Vehicle Insurance Claim Platform</span>
                             <div className="small text-muted mt-1">
                                 Secure JWT Authentication • 3D Spatial Hotspot Inspection • AI Fraud Engine
                             </div>

@@ -134,7 +134,7 @@ const HotspotMarker = memo(({
         else if (severity === 'Moderate') pinColor = '#f59e0b';
         else pinColor = '#10b981';
     } else if (isSelected) {
-        pinColor = '#2563eb';
+        pinColor = '#b87554';
     }
 
     return (
@@ -183,7 +183,7 @@ const HotspotMarker = memo(({
                             cursor: 'pointer',
                             transform: isActive ? 'scale(1.25)' : 'scale(1.0)',
                             transition: 'transform 0.15s ease-out, box-shadow 0.15s ease-out',
-                            boxShadow: isActive ? '0 0 12px rgba(56, 189, 248, 0.8)' : undefined
+                            boxShadow: isActive ? '0 0 12px rgba(204, 153, 127, 0.8)' : undefined
                         }}
                         title={data?.label || loc.label}
                     >
@@ -195,10 +195,10 @@ const HotspotMarker = memo(({
                         <div
                             className="position-absolute bottom-100 start-50 translate-middle-x mb-2 px-2 py-1 rounded shadow-lg text-nowrap"
                             style={{
-                                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                                backgroundColor: 'rgba(36, 32, 30, 0.95)',
                                 color: '#ffffff',
                                 fontSize: '0.74rem',
-                                border: isSelected ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.25)',
+                                border: isSelected ? '1px solid #cc997f' : '1px solid rgba(221, 190, 169, 0.35)',
                                 zIndex: 10000,
                                 pointerEvents: 'none'
                             }}
@@ -351,7 +351,7 @@ const VehicleInspectionCanvas = ({
                         <Canvas 
                             key={canvasKey}
                             camera={{ position: activeConfig.camera, fov: 45 }}
-                            style={{ background: 'radial-gradient(circle at center, #1e293b 0%, #090d16 100%)' }}
+                            style={{ background: 'radial-gradient(circle at center, #352e2a 0%, #1a1716 100%)' }}
                             gl={{ 
                                 antialias: true, 
                                 powerPreference: 'default',
