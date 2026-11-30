@@ -273,34 +273,69 @@ const VehicleInspectionCanvas = ({
     return (
         <div className="card shadow-sm border-0 mb-4 overflow-hidden">
             {/* Header Toolbar */}
-            <div className="card-header bg-dark text-white d-flex flex-wrap justify-content-between align-items-center py-2">
+            <div 
+                className="card-header bg-dark text-white d-flex flex-wrap justify-content-between align-items-center py-2"
+                style={{
+                    background: 'linear-gradient(135deg, #201c1a 0%, #2b2523 100%)',
+                    backgroundColor: '#201c1a',
+                    borderBottom: '1px solid rgba(204, 153, 127, 0.25)',
+                    color: '#ffffff'
+                }}
+            >
                 <div className="d-flex align-items-center gap-2">
                     <span style={{ fontSize: '1.2rem' }}>{activeConfig.icon}</span>
-                    <h6 className="mb-0 fw-bold">3D {activeConfig.label} Inspection</h6>
+                    <h6 className="mb-0 fw-bold text-white">3D {activeConfig.label} Inspection</h6>
                 </div>
 
                 {/* Model Type Selector */}
                 <div className="d-flex align-items-center gap-2 mt-1 mt-md-0">
                     <div className="btn-group btn-group-sm" role="group" aria-label="Vehicle Type Switcher">
-                        {Object.entries(VEHICLE_CONFIGS).map(([vKey, conf]) => (
-                            <button
-                                key={vKey}
-                                type="button"
-                                onClick={() => setActiveType(vKey)}
-                                className={`btn btn-sm py-0 px-2 ${activeType === vKey ? 'btn-primary active fw-bold' : 'btn-outline-secondary text-white'}`}
-                                style={{ fontSize: '0.75rem' }}
-                            >
-                                {conf.icon} {vKey}
-                            </button>
-                        ))}
+                        {Object.entries(VEHICLE_CONFIGS).map(([vKey, conf]) => {
+                            const isSelected = activeType === vKey;
+                            return (
+                                <button
+                                    key={vKey}
+                                    type="button"
+                                    onClick={() => setActiveType(vKey)}
+                                    className={`btn btn-sm py-1 px-2.5 ${isSelected ? 'btn-primary active fw-bold text-white' : 'btn-outline-light'}`}
+                                    style={{
+                                        fontSize: '0.78rem',
+                                        backgroundColor: isSelected ? '#b87554' : 'rgba(255, 255, 255, 0.08)',
+                                        borderColor: isSelected ? '#b87554' : 'rgba(221, 190, 169, 0.45)',
+                                        color: isSelected ? '#ffffff' : '#fff2e6',
+                                        fontWeight: isSelected ? '700' : '600'
+                                    }}
+                                >
+                                    {conf.icon} {vKey}
+                                </button>
+                            );
+                        })}
                     </div>
 
                     {/* Camera Presets */}
                     <div className="d-none d-lg-flex gap-1">
-                        <button type="button" className="btn btn-outline-light btn-sm py-0 px-2" style={{ fontSize: '0.72rem' }} onClick={() => setCameraView(0, 1.6, 4.2)}>Front</button>
-                        <button type="button" className="btn btn-outline-light btn-sm py-0 px-2" style={{ fontSize: '0.72rem' }} onClick={() => setCameraView(-4.2, 1.6, 0)}>Side</button>
-                        <button type="button" className="btn btn-outline-light btn-sm py-0 px-2" style={{ fontSize: '0.72rem' }} onClick={() => setCameraView(0, 1.6, -4.2)}>Rear</button>
-                        <button type="button" className="btn btn-outline-light btn-sm py-0 px-2" style={{ fontSize: '0.72rem' }} onClick={() => setCameraView(0, 5.5, 0.1)}>Top</button>
+                        {[
+                            { label: 'Front', pos: [0, 1.6, 4.2] },
+                            { label: 'Side', pos: [-4.2, 1.6, 0] },
+                            { label: 'Rear', pos: [0, 1.6, -4.2] },
+                            { label: 'Top', pos: [0, 5.5, 0.1] }
+                        ].map(cam => (
+                            <button
+                                key={cam.label}
+                                type="button"
+                                className="btn btn-outline-light btn-sm py-1 px-2"
+                                style={{
+                                    fontSize: '0.75rem',
+                                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                                    borderColor: 'rgba(221, 190, 169, 0.45)',
+                                    color: '#fff2e6',
+                                    fontWeight: '500'
+                                }}
+                                onClick={() => setCameraView(...cam.pos)}
+                            >
+                                {cam.label}
+                            </button>
+                        ))}
                     </div>
                 </div>
             </div>

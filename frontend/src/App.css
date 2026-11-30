@@ -116,6 +116,19 @@ body {
   border-color: #9c7b64 !important;
 }
 
+.btn-outline-secondary {
+  color: var(--color-text-main) !important;
+  border-color: var(--color-sand) !important;
+  background-color: transparent !important;
+  font-weight: 500;
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--color-sand) !important;
+  border-color: var(--color-sand) !important;
+  color: var(--color-dark-espresso) !important;
+}
+
 /* -------------------------------------------------------------
    Navigation Bar (Warm Espresso Charcoal with Terracotta Brand)
    ------------------------------------------------------------- */
@@ -210,9 +223,46 @@ body {
 }
 
 .card-header {
-  background-color: #faf7f2 !important;
-  border-bottom: 1px solid var(--color-border-subtle) !important;
-  color: var(--color-text-main) !important;
+  background-color: #faf7f2;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+}
+
+.card-header.bg-white {
+  background-color: #ffffff !important;
+}
+
+.card-header.bg-dark,
+.card-header.bg-black {
+  background: linear-gradient(135deg, #201c1a 0%, #2b2523 100%) !important;
+  background-color: #201c1a !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(204, 153, 127, 0.25) !important;
+}
+
+.card-header.bg-dark h1,
+.card-header.bg-dark h2,
+.card-header.bg-dark h3,
+.card-header.bg-dark h4,
+.card-header.bg-dark h5,
+.card-header.bg-dark h6,
+.card-header.bg-dark .text-white {
+  color: #ffffff !important;
+}
+
+.card-header.bg-dark .btn-outline-light,
+.card-header.bg-dark .btn-outline-secondary {
+  color: var(--color-cream) !important;
+  border-color: rgba(221, 190, 169, 0.45) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  font-weight: 600;
+}
+
+.card-header.bg-dark .btn-outline-light:hover,
+.card-header.bg-dark .btn-outline-secondary:hover {
+  background-color: var(--color-terracotta-dark) !important;
+  border-color: var(--color-terracotta-dark) !important;
+  color: #ffffff !important;
 }
 
 .card-footer {
