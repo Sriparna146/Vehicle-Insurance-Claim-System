@@ -1,6 +1,7 @@
-import React, { useRef, useState, useEffect, Suspense, useMemo, memo } from 'react';
-import { Canvas } from '@react-three/fiber';
+import React, { useRef, useState, useEffect, useCallback, Suspense, useMemo, memo } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Html, useGLTF, Center, ContactShadows, Environment } from '@react-three/drei';
+import * as THREE from 'three';
 import ErrorBoundary from '../ErrorBoundary';
 
 // Detailed Hotspot definitions per vehicle type (precisely aligned with real vehicle scales)
@@ -11,13 +12,13 @@ export const VEHICLE_CONFIGS = {
         camera: [2.8, 1.4, 2.6],
         modelPath: '/models/motorcycle.glb',
         hotspots: {
-            front: { position: [0, 0.45, 1.05], label: 'Front Wheel & Disc Brake' },
-            handlebar: { position: [0, 1.15, 0.52], label: 'Handlebars & Headlight' },
-            tank: { position: [0, 0.92, 0.1], label: 'Fuel Tank & Frame' },
-            seat: { position: [0, 0.82, -0.35], label: 'Rider Seat & Chassis' },
-            left: { position: [-0.48, 0.52, 0.05], label: 'Left Engine & Guard' },
-            right: { position: [0.48, 0.38, -0.4], label: 'Exhaust Silencer & Pipe' },
-            rear: { position: [0, 0.52, -1.05], label: 'Rear Wheel & Suspension' }
+            front: { position: [0, 0.45, 1.05], cameraPos: [0.9, 1.05, 3.1], cameraTarget: [0, 0.48, 0.55], label: 'Front Wheel & Disc Brake' },
+            handlebar: { position: [0, 1.15, 0.52], cameraPos: [1.4, 1.65, 2.3], cameraTarget: [0, 0.95, 0.35], label: 'Handlebars & Headlight' },
+            tank: { position: [0, 0.92, 0.1], cameraPos: [2.4, 1.45, 1.3], cameraTarget: [0, 0.78, 0.05], label: 'Fuel Tank & Frame' },
+            seat: { position: [0, 0.82, -0.35], cameraPos: [-2.4, 1.45, -1.4], cameraTarget: [0, 0.72, -0.2], label: 'Rider Seat & Chassis' },
+            left: { position: [-0.48, 0.52, 0.05], cameraPos: [-2.9, 1.1, 0.4], cameraTarget: [-0.15, 0.52, 0.05], label: 'Left Engine & Guard' },
+            right: { position: [0.48, 0.38, -0.4], cameraPos: [2.9, 1.05, -0.6], cameraTarget: [0.15, 0.45, -0.25], label: 'Exhaust Silencer & Pipe' },
+            rear: { position: [0, 0.52, -1.05], cameraPos: [0.9, 1.15, -3.1], cameraTarget: [0, 0.52, -0.55], label: 'Rear Wheel & Suspension' }
         }
     },
     '4-Wheeler': {
@@ -26,12 +27,12 @@ export const VEHICLE_CONFIGS = {
         camera: [3.4, 1.8, 3.4],
         modelPath: '/models/car.glb',
         hotspots: {
-            front: { position: [0, 0.62, 1.95], label: 'Front Bumper & Headlights' },
-            rear: { position: [0, 0.74, -1.95], label: 'Rear Bumper & Tailgate' },
-            left: { position: [-1.02, 0.75, 0.05], label: 'Driver Door & Mirror' },
-            right: { position: [1.02, 0.75, 0.05], label: 'Passenger Door & Mirror' },
-            roof: { position: [0, 1.32, -0.15], label: 'Roof Panel & Windshield' },
-            wheels: { position: [-0.96, 0.34, 1.25], label: 'Alloy Wheel & Caliper' }
+            front: { position: [0, 0.62, 1.95], cameraPos: [0.4, 1.35, 4.1], cameraTarget: [0, 0.55, 0.8], label: 'Front Bumper & Headlights' },
+            rear: { position: [0, 0.74, -1.95], cameraPos: [-0.4, 1.45, -4.1], cameraTarget: [0, 0.6, -0.8], label: 'Rear Bumper & Tailgate' },
+            left: { position: [-1.02, 0.75, 0.05], cameraPos: [-4.0, 1.45, 0.5], cameraTarget: [-0.35, 0.65, 0.05], label: 'Driver Door & Mirror' },
+            right: { position: [1.02, 0.75, 0.05], cameraPos: [4.0, 1.45, 0.5], cameraTarget: [0.35, 0.65, 0.05], label: 'Passenger Door & Mirror' },
+            roof: { position: [0, 1.32, -0.15], cameraPos: [0.3, 4.4, 1.6], cameraTarget: [0, 0.9, -0.1], label: 'Roof Panel & Windshield' },
+            wheels: { position: [-0.96, 0.34, 1.25], cameraPos: [-3.1, 0.95, 2.3], cameraTarget: [-0.55, 0.42, 0.9], label: 'Alloy Wheel & Caliper' }
         }
     },
     'Commercial': {
@@ -40,13 +41,13 @@ export const VEHICLE_CONFIGS = {
         camera: [4.6, 2.6, 4.8],
         modelPath: '/models/commercial.glb',
         hotspots: {
-            front: { position: [0, 0.78, 2.3], label: 'Front Cab & Bumper' },
-            cab: { position: [0, 1.85, 1.5], label: 'Driver Cabin & Windshield' },
-            left: { position: [-1.15, 1.05, 0.2], label: 'Driver Side Body' },
-            right: { position: [1.15, 1.05, 0.2], label: 'Passenger Side Body' },
-            cargo: { position: [0, 1.65, -0.8], label: 'Commercial Cargo Tank/Deck' },
-            rear: { position: [0, 1.05, -2.35], label: 'Rear Cargo Doors & Lights' },
-            wheels: { position: [-1.12, 0.45, -1.15], label: 'Commercial Axle Wheels' }
+            front: { position: [0, 0.78, 2.3], cameraPos: [0.5, 1.65, 5.1], cameraTarget: [0, 0.8, 1.0], label: 'Front Cab & Bumper' },
+            cab: { position: [0, 1.85, 1.5], cameraPos: [2.6, 2.4, 4.2], cameraTarget: [0, 1.4, 1.1], label: 'Driver Cabin & Windshield' },
+            left: { position: [-1.15, 1.05, 0.2], cameraPos: [-5.1, 1.75, 0.6], cameraTarget: [-0.35, 0.9, 0.1], label: 'Driver Side Body' },
+            right: { position: [1.15, 1.05, 0.2], cameraPos: [5.1, 1.75, 0.6], cameraTarget: [0.35, 0.9, 0.1], label: 'Passenger Side Body' },
+            cargo: { position: [0, 1.65, -0.8], cameraPos: [-3.4, 3.6, -2.5], cameraTarget: [0, 1.2, -0.5], label: 'Commercial Cargo Tank/Deck' },
+            rear: { position: [0, 1.05, -2.35], cameraPos: [-0.5, 1.75, -5.1], cameraTarget: [0, 0.9, -1.0], label: 'Rear Cargo Doors & Lights' },
+            wheels: { position: [-1.12, 0.45, -1.15], cameraPos: [-3.8, 1.1, -2.2], cameraTarget: [-0.6, 0.5, -0.9], label: 'Commercial Axle Wheels' }
         }
     }
 };
@@ -221,6 +222,66 @@ const HotspotMarker = memo(({
 });
 
 /* =========================================================================
+   SMOOTH SPHERICAL CAMERA RIG (Orbits cleanly around vehicle to any clicked pin)
+   ========================================================================= */
+const CameraRig = ({ controlsRef, cameraGoal, isAnimatingRef }) => {
+    const desiredPos = useMemo(() => new THREE.Vector3(), []);
+    const desiredTarget = useMemo(() => new THREE.Vector3(), []);
+    const currentOffset = useMemo(() => new THREE.Vector3(), []);
+    const goalOffset = useMemo(() => new THREE.Vector3(), []);
+
+    useEffect(() => {
+        if (!cameraGoal) return;
+        desiredPos.set(...cameraGoal.position);
+        desiredTarget.set(...(cameraGoal.target || [0, 0.5, 0]));
+        isAnimatingRef.current = true;
+    }, [cameraGoal, desiredPos, desiredTarget, isAnimatingRef]);
+
+    useFrame((_, delta) => {
+        if (!isAnimatingRef.current || !controlsRef.current) return;
+
+        const controls = controlsRef.current;
+        const step = 1 - Math.exp(-7 * Math.min(delta, 0.1));
+
+        // Smoothly interpolate look-at target
+        controls.target.lerp(desiredTarget, step);
+
+        // Interpolate camera orbit direction + radius spherically so camera never clips through the vehicle
+        currentOffset.copy(controls.object.position).sub(controls.target);
+        goalOffset.copy(desiredPos).sub(desiredTarget);
+
+        const currentRadius = currentOffset.length() || 0.001;
+        const goalRadius = goalOffset.length() || 0.001;
+        const nextRadius = THREE.MathUtils.lerp(currentRadius, goalRadius, step);
+
+        currentOffset.normalize();
+        goalOffset.normalize();
+
+        // Handle 180-degree opposite transitions (e.g. Front <-> Rear) by orbiting around the side
+        if (currentOffset.dot(goalOffset) < -0.95) {
+            currentOffset.x += 0.35;
+            currentOffset.normalize();
+        }
+
+        currentOffset.lerp(goalOffset, step).normalize().multiplyScalar(nextRadius);
+        controls.object.position.copy(controls.target).add(currentOffset);
+        controls.update();
+
+        const posDist = controls.object.position.distanceTo(desiredPos);
+        const tgtDist = controls.target.distanceTo(desiredTarget);
+
+        if (posDist < 0.03 && tgtDist < 0.03) {
+            controls.object.position.copy(desiredPos);
+            controls.target.copy(desiredTarget);
+            controls.update();
+            isAnimatingRef.current = false;
+        }
+    });
+
+    return null;
+};
+
+/* =========================================================================
    Main Vehicle Inspection Canvas Component
    ========================================================================= */
 const VehicleInspectionCanvas = ({ 
@@ -231,10 +292,13 @@ const VehicleInspectionCanvas = ({
     allowMapping = false 
 }) => {
     const [activeType, setActiveType] = useState(vehicleType);
+    const [internalSelectedZone, setInternalSelectedZone] = useState(selectedZone);
     const [hoveredZone, setHoveredZone] = useState(null);
     const [canvasKey, setCanvasKey] = useState(0);
     const [webglLost, setWebglLost] = useState(false);
+    const [cameraGoal, setCameraGoal] = useState(null);
     const controlsRef = useRef(null);
+    const isAnimatingRef = useRef(false);
 
     useEffect(() => {
         if (vehicleType && VEHICLE_CONFIGS[vehicleType]) {
@@ -252,11 +316,58 @@ const VehicleInspectionCanvas = ({
         return map;
     }, [damageHotspots]);
 
-    const setCameraView = (x, y, z) => {
-        if (controlsRef.current) {
-            controlsRef.current.object.position.set(x, y, z);
-            controlsRef.current.target.set(0, 0.5, 0);
-            controlsRef.current.update();
+    const setCameraView = useCallback((x, y, z, target = [0, 0.5, 0]) => {
+        setCameraGoal({
+            position: [x, y, z],
+            target,
+            id: Date.now() + Math.random()
+        });
+    }, []);
+
+    const focusHotspotCamera = useCallback((zoneKey, typeKey = activeType) => {
+        const config = VEHICLE_CONFIGS[typeKey] || VEHICLE_CONFIGS['4-Wheeler'];
+        const hotspot = config?.hotspots?.[zoneKey];
+        if (!hotspot) return;
+
+        if (hotspot.cameraPos) {
+            setCameraView(
+                hotspot.cameraPos[0],
+                hotspot.cameraPos[1],
+                hotspot.cameraPos[2],
+                hotspot.cameraTarget || [0, 0.55, 0]
+            );
+            return;
+        }
+
+        // Fallback: orient camera outward from vehicle center toward the pin's coordinates
+        const [px, py, pz] = hotspot.position;
+        const dist = Math.hypot(px, pz) || 1;
+        setCameraView((px / dist) * 3.8, Math.max(py + 0.8, 1.2), (pz / dist) * 3.8, [px * 0.3, py * 0.8, pz * 0.3]);
+    }, [activeType, setCameraView]);
+
+    // Sync external selectedZone changes (e.g., selecting a row in the Damage Table)
+    useEffect(() => {
+        setInternalSelectedZone(selectedZone);
+        if (selectedZone && activeConfig.hotspots[selectedZone]) {
+            focusHotspotCamera(selectedZone, activeType);
+        }
+    }, [selectedZone, activeType, activeConfig, focusHotspotCamera]);
+
+    const handleSwitchType = (vKey) => {
+        setActiveType(vKey);
+        setHoveredZone(null);
+        const nextConf = VEHICLE_CONFIGS[vKey];
+        if (nextConf) {
+            setCameraView(nextConf.camera[0], nextConf.camera[1], nextConf.camera[2], [0, 0.5, 0]);
+        }
+    };
+
+    const handleHotspotSelect = (zoneKey, spotData) => {
+        const loc = activeConfig.hotspots[zoneKey];
+        setInternalSelectedZone(zoneKey);
+        focusHotspotCamera(zoneKey, activeType);
+        if (onSelectHotspot) {
+            onSelectHotspot(zoneKey, spotData || { zone: zoneKey, label: loc?.label || zoneKey });
         }
     };
 
@@ -265,8 +376,10 @@ const VehicleInspectionCanvas = ({
         setCanvasKey(prev => prev + 1);
     };
 
+    const currentSelectedZone = selectedZone !== null ? selectedZone : internalSelectedZone;
+
     // Current focused zone info for HUD
-    const activeZoneKey = hoveredZone || selectedZone;
+    const activeZoneKey = hoveredZone || currentSelectedZone;
     const activeZoneLoc = activeZoneKey ? activeConfig.hotspots[activeZoneKey] : null;
     const activeZoneData = activeZoneKey ? hotspotsByZone[activeZoneKey] : null;
 
@@ -296,7 +409,7 @@ const VehicleInspectionCanvas = ({
                                 <button
                                     key={vKey}
                                     type="button"
-                                    onClick={() => setActiveType(vKey)}
+                                    onClick={() => handleSwitchType(vKey)}
                                     className={`btn btn-sm py-1 px-2.5 ${isSelected ? 'btn-primary active fw-bold text-white' : 'btn-outline-light'}`}
                                     style={{
                                         fontSize: '0.78rem',
@@ -442,7 +555,10 @@ const VehicleInspectionCanvas = ({
                             {/* Render Non-Overlapping Compact Hotspot Pins */}
                             {Object.entries(activeConfig.hotspots).map(([zoneKey, loc], idx) => {
                                 const spotData = hotspotsByZone[zoneKey];
-                                if (!allowMapping && !spotData?.photoUrl) return null;
+                                const isSelected = currentSelectedZone === zoneKey;
+                                const isHovered = hoveredZone === zoneKey;
+                                const isVisibleIn3D = allowMapping || Boolean(spotData?.photoUrl) || isSelected || isHovered;
+                                if (!isVisibleIn3D) return null;
 
                                 return (
                                     <HotspotMarker 
@@ -451,13 +567,19 @@ const VehicleInspectionCanvas = ({
                                         zoneKey={zoneKey}
                                         loc={loc}
                                         data={spotData}
-                                        isSelected={selectedZone === zoneKey}
-                                        isHovered={hoveredZone === zoneKey}
+                                        isSelected={isSelected}
+                                        isHovered={isHovered}
                                         onHover={(zKey) => setHoveredZone(zKey)}
-                                        onClick={(zone, data) => onSelectHotspot && onSelectHotspot(zone, data || { zone, label: loc.label })}
+                                        onClick={(zone, data) => handleHotspotSelect(zone, data)}
                                     />
                                 );
                             })}
+
+                            <CameraRig 
+                                controlsRef={controlsRef} 
+                                cameraGoal={cameraGoal} 
+                                isAnimatingRef={isAnimatingRef} 
+                            />
 
                             <OrbitControls 
                                 ref={controlsRef} 
@@ -466,6 +588,9 @@ const VehicleInspectionCanvas = ({
                                 minDistance={1.8}
                                 maxDistance={9.5}
                                 maxPolarAngle={Math.PI / 2 + 0.05}
+                                onStart={() => {
+                                    isAnimatingRef.current = false;
+                                }}
                                 makeDefault
                             />
                         </Canvas>
@@ -495,8 +620,8 @@ const VehicleInspectionCanvas = ({
                     style={{ fontSize: '0.72rem', pointerEvents: 'none' }}
                 >
                     {allowMapping 
-                        ? 'Rotate 360° • Click any circular pin (1, 2, 3...) to link damage photo' 
-                        : 'Rotate 360° • Click any 📷 pin to inspect mapped photo'}
+                        ? 'Rotate 360° • Click any circular pin (1, 2, 3...) to inspect & link photo' 
+                        : 'Rotate 360° • Click any zone pin below or on the model to focus that side'}
                 </div>
             </div>
 
@@ -510,21 +635,21 @@ const VehicleInspectionCanvas = ({
                         {Object.entries(activeConfig.hotspots).map(([key, loc], idx) => {
                             const spot = hotspotsByZone[key];
                             const hasDamage = Boolean(spot?.photoUrl);
-                            const isSelected = selectedZone === key;
+                            const isSelected = currentSelectedZone === key;
                             const isHovered = hoveredZone === key;
 
                             return (
                                 <button
                                     key={key}
                                     type="button"
-                                    onClick={() => onSelectHotspot && onSelectHotspot(key, spot || { zone: key, label: loc.label })}
+                                    onClick={() => handleHotspotSelect(key, spot || { zone: key, label: loc.label })}
                                     onMouseEnter={() => setHoveredZone(key)}
                                     onMouseLeave={() => setHoveredZone(null)}
                                     className={`btn btn-sm py-1 px-2 ${
                                         isSelected 
                                             ? 'btn-primary fw-bold' 
                                             : isHovered
-                                                ? 'btn-info text-white'
+                                                ? 'btn-secondary text-white'
                                                 : hasDamage 
                                                     ? 'btn-outline-danger' 
                                                     : 'btn-outline-secondary'
