@@ -82,7 +82,7 @@ const CarRealModel = () => {
     const model = useMemo(() => scene.clone(), [scene]);
     return (
         <Center top>
-            <primitive object={model} scale={0.92} rotation={[0, 0, 0]} />
+            <primitive object={model} scale={0.92} rotation={[0, Math.PI, 0]} />
         </Center>
     );
 };
