@@ -103,8 +103,8 @@ const Home = () => {
                 />
 
                 <div className="container position-relative py-lg-4">
-                    <div className="row align-items-center g-5">
-                        <div className="col-lg-7">
+                    <div className="row justify-content-center text-center">
+                        <div className="col-lg-9">
                             {/* Pill Badge */}
                             <div className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 small fw-semibold" style={{ backgroundColor: 'rgba(204, 153, 127, 0.15)', border: '1px solid rgba(204, 153, 127, 0.35)', color: '#ecdcd1' }}>
                                 <span>🚀 Next-Gen InsurTech Platform</span>
@@ -115,12 +115,12 @@ const Home = () => {
                                 Instant Vehicle Claims with <span className="text-transparent bg-clip-text" style={{ background: 'linear-gradient(90deg, #f3ddd0, #cc997f, #ddbea9)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Interactive 3D Inspection</span>
                             </h1>
 
-                            <p className="lead text-light text-opacity-75 mb-4" style={{ fontSize: '1.15rem', maxWidth: '620px', color: '#ecdcd1' }}>
+                            <p className="lead text-light text-opacity-75 mb-4 mx-auto" style={{ fontSize: '1.15rem', maxWidth: '680px', color: '#ecdcd1' }}>
                                 Transform accident reporting. Map damage photos directly onto high-detail 3D models (2-Wheelers, 4-Wheelers & Commercial vehicles), trace real-time status journeys, and detect fraud with intelligent risk heuristics.
                             </p>
 
                             {/* CTA Action Buttons */}
-                            <div className="d-flex flex-wrap gap-3 mb-4">
+                            <div className="d-flex flex-wrap justify-content-center gap-3 mb-2">
                                 {user ? (
                                     <>
                                         <Link to={getDashboardRoute()} className="btn btn-primary btn-lg px-4 fw-bold shadow-sm d-flex align-items-center gap-2">
@@ -148,62 +148,6 @@ const Home = () => {
                                     <span>Try 3D Demo Below</span>
                                     <span>↓</span>
                                 </a>
-                            </div>
-                        </div>
-
-                        {/* Hero Graphic Card */}
-                        <div className="col-lg-5">
-                            <div className="card bg-dark bg-opacity-75 border border-secondary border-opacity-50 shadow-lg text-white rounded-4 overflow-hidden">
-                                <div className="card-header bg-black bg-opacity-50 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center py-2 px-3">
-                                    <div className="d-flex align-items-center gap-2">
-                                        <span className="badge bg-danger rounded-circle p-1"> </span>
-                                        <span className="badge bg-warning rounded-circle p-1"> </span>
-                                        <span className="badge bg-success rounded-circle p-1"> </span>
-                                        <span className="small text-muted ms-2">Live Inspection Stream</span>
-                                    </div>
-                                    <span className="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50">Active</span>
-                                </div>
-                                <div className="card-body p-4">
-                                    <div className="d-flex align-items-center justify-content-between mb-3">
-                                        <div>
-                                            <span className="text-muted small">Active Claim Inspection</span>
-                                            <h5 className="mb-0 fw-bold">CLM-982410-HR</h5>
-                                        </div>
-                                        <span className="badge bg-primary px-3 py-2 rounded-pill">Under Review</span>
-                                    </div>
-
-                                    {/* Mini Simulated Lifecycle Stepper */}
-                                    <div className="bg-black bg-opacity-40 p-3 rounded-3 mb-3 border border-secondary border-opacity-25">
-                                        <div className="d-flex justify-content-between small text-muted mb-1">
-                                            <span>Submitted</span>
-                                            <span className="text-primary fw-bold">Under Review</span>
-                                            <span>Approved</span>
-                                            <span>Settled</span>
-                                        </div>
-                                        <div className="progress" style={{ height: '6px' }}>
-                                            <div className="progress-bar bg-primary" role="progressbar" style={{ width: '50%' }}></div>
-                                        </div>
-                                    </div>
-
-                                    {/* Mini Feature Highlights */}
-                                    <div className="vstack gap-2">
-                                        <div className="d-flex align-items-center gap-2 p-2 rounded bg-light bg-opacity-10 small">
-                                            <span className="fs-6">📍</span>
-                                            <span className="flex-grow-1">3D Hotspot Damage Mapped</span>
-                                            <span className="badge bg-success">2 Photos</span>
-                                        </div>
-                                        <div className="d-flex align-items-center gap-2 p-2 rounded bg-light bg-opacity-10 small">
-                                            <span className="fs-6">🛡️</span>
-                                            <span className="flex-grow-1">Fraud Risk Engine Score</span>
-                                            <span className="badge bg-success bg-opacity-25 text-success">Low (10/100)</span>
-                                        </div>
-                                        <div className="d-flex align-items-center gap-2 p-2 rounded bg-light bg-opacity-10 small">
-                                            <span className="fs-6">🔔</span>
-                                            <span className="flex-grow-1">In-App & Email Notifications</span>
-                                            <span className="badge bg-info bg-opacity-25 text-info">Dispatched</span>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
